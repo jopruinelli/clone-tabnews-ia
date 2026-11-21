@@ -1,8 +1,8 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'Clínica da Luz — Desafio de laserterapia',
-  description: 'Um desafio de conhecimentos sobre fotobiomodulação na odontologia.',
+  title: 'TabNews — Em Construção',
+  description: 'Estamos reconstruindo o TabNews.',
 }
 
 export default function RootLayout({ children }) {
