@@ -27,9 +27,17 @@ async function PublishedContentCount() {
 
   return (
     <div className="content-count" aria-live="polite">
-      <span className="content-count-label">Conteúdos publicados no TabNews</span>
-      <strong>{contentCount === null ? '—' : contentCount.toLocaleString('pt-BR')}</strong>
-      {contentCount === null && <span className="content-count-note">Não foi possível consultar a contagem agora.</span>}
+      <span className="content-count-label">
+        Conteúdos publicados no TabNews
+      </span>
+      <strong>
+        {contentCount === null ? '—' : contentCount.toLocaleString('pt-BR')}
+      </strong>
+      {contentCount === null && (
+        <span className="content-count-note">
+          Não foi possível consultar a contagem agora.
+        </span>
+      )}
     </div>
   )
 }
@@ -37,7 +45,9 @@ async function PublishedContentCount() {
 function ContentCountFallback() {
   return (
     <div className="content-count" aria-hidden="true">
-      <span className="content-count-label">Conteúdos publicados no TabNews</span>
+      <span className="content-count-label">
+        Conteúdos publicados no TabNews
+      </span>
       <strong>—</strong>
     </div>
   )
@@ -48,30 +58,50 @@ export default function Home() {
     <main className="construction-page">
       <Confetti />
       <header className="construction-header">
-        <a className="construction-brand" href="https://www.tabnews.com.br/" aria-label="TabNews — site oficial">
-          <span className="construction-mark" aria-hidden="true">T</span>
+        <a
+          className="construction-brand"
+          href="https://www.tabnews.com.br/"
+          aria-label="TabNews — site oficial"
+        >
+          <span className="construction-mark" aria-hidden="true">
+            T
+          </span>
           <span>TabNews</span>
         </a>
         <span className="construction-status">Em Construção</span>
       </header>
 
-      <section className="construction-content" aria-labelledby="construction-title">
-        <span className="construction-kicker">Um novo capítulo está chegando</span>
+      <section
+        className="construction-content"
+        aria-labelledby="construction-title"
+      >
+        <span className="construction-kicker">
+          Um novo capítulo está chegando
+        </span>
         <h1 id="construction-title">Em Construção</h1>
         <p className="construction-message">
-          Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto
+          Estamos neste exato momento reconstruindo o TabNews, um lugar na
+          internet para quem trabalha com tecnologia e precisa consumir
+          conteúdos com valor concreto
         </p>
 
         <Suspense fallback={<ContentCountFallback />}>
           <PublishedContentCount />
         </Suspense>
 
-        <a className="official-link" href="https://www.tabnews.com.br/" target="_blank" rel="noreferrer">
+        <a
+          className="official-link"
+          href="https://www.tabnews.com.br/"
+          target="_blank"
+          rel="noreferrer"
+        >
           Visitar o TabNews oficial <span aria-hidden="true">↗</span>
         </a>
       </section>
 
-      <footer className="construction-footer">Conteúdo com valor concreto.</footer>
+      <footer className="construction-footer">
+        Conteúdo com valor concreto.
+      </footer>
     </main>
   )
 }

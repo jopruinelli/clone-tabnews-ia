@@ -8,8 +8,11 @@ export default function Confetti() {
   const [ConfettiCanvas, setConfettiCanvas] = useState(null)
 
   useEffect(() => {
-    const updateDimensions = () => setDimensions({ width: window.innerWidth, height: window.innerHeight })
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateDimensions = () =>
+      setDimensions({ width: window.innerWidth, height: window.innerHeight })
+    const motionPreference = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    )
 
     updateDimensions()
     setReducedMotion(motionPreference.matches)
