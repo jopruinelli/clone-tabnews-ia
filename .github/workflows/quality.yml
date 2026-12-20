@@ -50,6 +50,25 @@ jobs:
   test:
     name: Vitest
     runs-on: ubuntu-latest
+    env:
+      POSTGRES_USER: local_user
+      POSTGRES_PASSWORD: local_password
+      POSTGRES_DB: clone_tabnews
+      DATABASE_URL: postgresql://local_user:local_password@localhost:5432/clone_tabnews
+    services:
+      postgres:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: local_user
+          POSTGRES_PASSWORD: local_password
+          POSTGRES_DB: clone_tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U local_user -d clone_tabnews"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Check out repository
