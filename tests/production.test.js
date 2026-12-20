@@ -25,7 +25,9 @@ async function waitForServer(url) {
 
   while (Date.now() < deadline) {
     if (server.exitCode !== null) {
-      throw new Error(`Servidor encerrou antes de iniciar (código ${server.exitCode})`)
+      throw new Error(
+        `Servidor encerrou antes de iniciar (código ${server.exitCode})`,
+      )
     }
 
     try {
@@ -71,7 +73,7 @@ describe('build de produção', () => {
     const html = await response.text()
 
     expect(response.status).toBe(200)
-    expect(html).toContain('Em Construção')
+    expect(html).toContain('<h1 id="construction-title">Em Construção</h1>')
   })
 
   it('retorna 404 para um endereço inexistente', async () => {
