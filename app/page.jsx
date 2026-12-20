@@ -78,7 +78,7 @@ export default function Home() {
         <span className="construction-kicker">
           Um novo capítulo está chegando
         </span>
-        <h1 id="construction-title">Home quebrada de propósito</h1>
+        <h1 id="construction-title">Em Construção</h1>
         <p className="construction-message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
