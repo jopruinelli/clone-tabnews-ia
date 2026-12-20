@@ -1,5 +1,8 @@
 import Confetti from './confetti'
 import { Suspense } from 'react'
+import { checkDatabaseConnection } from '../lib/database'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'TabNews — Em Construção',
@@ -53,7 +56,9 @@ function ContentCountFallback() {
   )
 }
 
-export default function Home() {
+export default async function Home() {
+  await checkDatabaseConnection()
+
   return (
     <main className="construction-page">
       <Confetti />
