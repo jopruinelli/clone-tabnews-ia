@@ -134,10 +134,6 @@ describe('build de produção', () => {
     }
   })
 
-  it('consulta o status sem validar a resposta', async () => {
-    await fetch(`${baseUrl}/api/v1/status`)
-  })
-
   it('retorna 503 quando a consulta do status não alcança o banco', async () => {
     const port = await getAvailablePort()
     const unavailableDatabaseServer = spawn(
